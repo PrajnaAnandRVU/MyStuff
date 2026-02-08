@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be My Valentine 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: linear-gradient(135deg, #ffd6e7, #ffeef5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.page { display: none; text-align: center; }
+.active { display: block; }
+
+button {
+  padding: 12px 24px;
+  margin: 10px;
+  border: none;
+  border-radius: 20px;
+  background: #ff7aa2;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+button:hover { transform: scale(1.05); }
+
+input[type="range"] { width: 80%; }
+img { width: 250px; border-radius: 20px; }
+
+.heart { font-size: 28px; color: #ff3b7a; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h2>Confirm your identity 🤨</h2>
+  <button onclick="nextPage(2)">A. Kushu Pushuuuu</button>
+  <button onclick="wrongIdentity()">B. Kushaal R Gowda</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h2>Love Meter 💘</h2>
+  <p>Slide carefully 🙂</p>
+  <input type="range" min="0" max="100" value="0" id="loveMeter" />
+  <br />
+  <button onclick="checkLove()">Submit</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <img src="vday.jpeg" alt="Us ❤️" />
+  <h2>Since you didn't ask me yet…</h2>
+  <h3>Will you be my Valentine??? 💕</h3>
+  <button onclick="wrongAnswer()">YES</button>
+  <button onclick="correctAnswer()">FUCK YESSS</button>
+  <div id="finalMsg" class="heart"></div>
+</div>
+
+<script>
+function nextPage(num) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + num).classList.add('active');
+}
+
+function wrongIdentity() {
+  alert('Eww disgusting — try again');
+}
+
+function checkLove() {
+  const val = document.getElementById('loveMeter').value;
+  if (val == 100) {
+    alert("That's it?? Huffff it's fine 😤❤️");
+    nextPage(3);
+  } else {
+    alert('NO!');
+  }
+}
+
+function wrongAnswer() {
+  alert('You kidding me rn???');
+}
+
+function correctAnswer() {
+  document.getElementById('finalMsg').innerHTML = '💖 Send this confirmation screenshot to me! 💖';
+}
+</script>
+
+</body>
+</html>
